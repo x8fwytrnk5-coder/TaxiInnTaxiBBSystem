@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GoralSoft Dashboard</title>
+
+<style>
+:root {
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: radial-gradient(circle at top, #15192b 0, #05070d 42%, #020308 100%);
+  font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  color: #e6e9ef;
+}
+.app-shell {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 16px 12px 32px;
+}
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: linear-gradient(120deg, rgba(7,10,22,0.95), rgba(9,16,32,0.98));
+  border: 1px solid rgba(255,255,255,0.04);
+  box-shadow: 0 22px 60px rgba(0,0,0,0.65);
+  margin-bottom: 18px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand-logo {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background: radial-gradient(circle at 30% 0%, #ffecb3 0, #ffb300 40%, #4b3200 100%);
+  box-shadow: 0 0 18px rgba(255,179,0,0.55);
+}
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+.brand-title {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+.brand-sub {
+  font-size: 11px;
+  color: #9aa3b5;
+}
+.mode-switch {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 999px;
+  background: #050814;
+  border: 1px solid rgba(255,255,255,0.07);
+}
+.mode-btn {
+  border: none;
+  background: transparent;
+  color: #9aa3b5;
+  font-size: 13px;
+  padding: 7px 16px;
+  border-radius: 999px;
+}
+.mode-btn.active {
+  background: radial-gradient(circle at 0 0, #ffe082 0, #ffb300 52%, #7c4a00 100%);
+  color: #05070d;
+  font-weight: 600;
+  box-shadow: 0 0 18px rgba(255,179,0,0.45);
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0,2fr) minmax(0,1.6fr);
+  gap: 18px;
+}
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(0,1fr);
+  }
+}
+.panel {
+  background: radial-gradient(circle at top left, rgba(255,179,0,0.04) 0, rgba(10,14,30,0.94) 36%, #050712 100%);
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.06);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+  padding: 16px 16px 18px;
+}
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.panel-title {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #f5f3ff;
+}
+.panel-sub {
+  font-size: 11px;
+  color: #838ca0;
+}
+.pill {
+  font-size: 11px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(0,234,255,0.4);
+  color: #b3f5ff;
+  background: linear-gradient(120deg, rgba(0,234,255,0.06), rgba(0,120,170,0.2));
+}
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 10px;
+}
+@media (max-width: 600px) {
+  .kpi-grid {
+    grid-template-columns: minmax(0,1fr);
+  }
+}
+.kpi-card {
+  position: relative;
+  padding: 10px 10px 12px;
+  border-radius: 12px;
+  background: radial-gradient(circle at top, rgba(255,255,255,0.02) 0, rgba(10,14,30,0.95) 40%);
+  border: 1px solid rgba(255,255,255,0.05);
+}
+.kpi-label {
+  font-size: 11px;
+  color: #9aa3b5;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.kpi-value {
+  font-size: 24px;
+  font-weight: 600;
+  color: #ffcf66;
+}
+.kpi-meta {
+  font-size: 11px;
+  color: #788094;
+  margin-top: 2px;
+}
+.badge-tier {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+.badge-tier-A {
+  background: rgba(0,200,120,0.12);
+  color: #4af2a1;
+  border: 1px solid rgba(74,242,161,0.5);
+}
+.badge-tier-B {
+  background: rgba(80,180,255,0.1);
+  color: #64c5ff;
+  border: 1px solid rgba(100,197,255,0.5);
+}
+.badge-tier-C {
+  background: rgba(255,160,0,0.08);
+  color: #ffb74d;
+  border: 1px solid rgba(255,183,77,0.45);
+}
+.badge-tier-BLOCK {
+  background: rgba(239,68,68,0.12);
+  color: #ff8080;
+  border: 1px solid rgba(239,68,68,0.6);
+}
+.sim-form {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.sim-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+}
+.sim-label {
+  color: #9aa3b5;
+}
+select, .btn {
+  font-family: inherit;
+  font-size: 13px;
+}
+select {
+  background: #050814;
+  color: #e6e9ef;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 999px;
+  padding: 6px 10px;
+}
+.btn {
+  border-radius: 999px;
+  border: none;
+  padding: 8px 16px;
+  font-weight: 500;
+}
+.btn-primary {
+  background: linear-gradient(120deg, #ffb300, #ff8900);
+  color: #05070d;
+  box-shadow: 0 0 18px rgba(255,179,0,0.45);
+}
+.btn-ghost {
+  background: transparent;
+  color: #c0cadb;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.btn-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+.log {
+  max-height: 140px;
+  overflow-y: auto;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.04);
+  background: radial-gradient(circle at top, rgba(255,255,255,0.02) 0, rgba(6,10,22,0.95) 40%);
+  padding: 6px 8px;
+  font-size: 11px;
+}
+.log-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 2px;
+  border-bottom: 1px dashed rgba(255,255,255,0.04);
+}
+.log-item:last-child {
+  border-bottom: none;
+}
+.log-time {
+  color: #6e7688;
+}
+.log-msg {
+  text-align: right;
+}
+.log-good {
+  color: #4af2a1;
+}
+.log-bad {
+  color: #ff8080;
+}
+.table-wrap {
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.06);
+  overflow: hidden;
+  background: radial-gradient(circle at top, rgba(255,255,255,0.02) 0, rgba(6,10,22,0.98) 40%);
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.table th, .table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.table th {
+  text-align: left;
+  font-weight: 500;
+  color: #9aa3b5;
+  background: rgba(5,8,20,0.9);
+}
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  display: inline-block;
+  margin-right: 4px;
+}
+.status-online {
+  background: #22c55e;
+}
+.status-offline {
+  background: #4b5563;
+}
+.modal-bg {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+}
+.modal {
+  width: 310px;
+  border-radius: 14px;
+  background: radial-gradient(circle at top, rgba(255,179,0,0.06) 0, rgba(10,14,30,0.98) 42%);
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 24px 70px rgba(0,0,0,0.85);
+  padding: 14px 16px 16px;
+}
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.modal-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+.modal-close {
+  border: none;
+  background: transparent;
+  color: #9aa3b5;
+  font-size: 18px;
+  line-height: 1;
+}
+.modal-grid {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  gap: 8px;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+.modal-label {
+  color: #9aa3b5;
+}
+.modal-value {
+  font-weight: 500;
+}
+.footer-hint {
+  margin-top: 10px;
+  font-size: 11px;
+  color: #6e7688;
+}
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-logo"></div>
+      <div class="brand-text">
+        <div class="brand-title">GoralSoft Dispatch</div>
+        <div class="brand-sub">Live kontrola vodičov a jázd</div>
+      </div>
+    </div>
+    <div class="mode-switch">
+      <button id="btnDriver" class="mode-btn active">Vodič</button>
+      <button id="btnDispatch" class="mode-btn">Dispečing</button>
+    </div>
+  </div>
+
+  <div id="modeDriver">
+    <div class="layout">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">Výkon vodiča</div>
+            <div class="panel-sub" id="drvSummarySub">Zatiaľ žiadne jazdy</div>
+          </div>
+          <div class="pill">Simulované dáta</div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">
+              Rating
+              <span id="drvTierBadge" class="badge-tier badge-tier-BLOCK">BLOCK</span>
+            </div>
+            <div class="kpi-value" id="drvRating">0.00 ★</div>
+            <div class="kpi-meta" id="drvRatingMeta">Na základe 0 jázd</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Provízia</div>
+            <div class="kpi-value" id="drvCommission">—</div>
+            <div class="kpi-meta" id="drvCommissionMeta">Provízia podľa úrovne vodiča</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Aktivita</div>
+            <div class="kpi-value" id="drvActivity">0 h</div>
+            <div class="kpi-meta">Čas online v systéme</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Sťažnosti</div>
+            <div class="kpi-value" id="drvComplaints">0</div>
+            <div class="kpi-meta" id="drvComplaintsMeta">Bez záznamu</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">Simulátor jazdy</div>
+            <div class="panel-sub">Rýchle testovanie logiky hodnotenia</div>
+          </div>
+        </div>
+
+        <div class="sim-form">
+          <div class="sim-row">
+            <span class="sim-label">Hodnotenie jazdy</span>
+            <select id="simStars">
+              <option value="5">5 ★ – výborná jazda</option>
+              <option value="4">4 ★ – dobrá jazda</option>
+              <option value="3">3 ★ – priemerná jazda</option>
+            </select>
+          </div>
+          <div class="sim-row">
+            <span class="sim-label">Typ jazdy</span>
+            <select id="simType">
+              <option value="short">Do 2 km (krátka)</option>
+              <option value="long">Nad 2 km (dlhá)</option>
+            </select>
+          </div>
+          <div class="sim-row">
+            <span class="sim-label">Bezpečnosť / sťažnosť</span>
+            <select id="simSafety">
+              <option value="ok">OK – bez incidentu</option>
+              <option value="warn">Sťažnosť / upozornenie</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" id="simSave">Uložiť jazdu</button>
+          <button class="btn btn-ghost" id="simRandom">Náhodná jazda</button>
+        </div>
+
+        <div style="margin-top: 10px; font-size: 11px; color:#838ca0;">
+          Každá jazda ovplyvní rating, úroveň a províziu vodiča. Sťažnosti majú silný negatívny vplyv.
+        </div>
+
+        <div style="margin-top: 10px; font-size: 12px; color:#9aa3b5;">Posledné udalosti</div>
+        <div class="log" id="drvLog"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modeDispatch" style="display:none;">
+    <div class="layout">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">Prehľad flotily</div>
+            <div class="panel-sub">Celkový stav vodičov a jázd</div>
+          </div>
+          <div class="pill">Dispečerský pohľad</div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Priemerný rating</div>
+            <div class="kpi-value" id="dspAvgRating">0.00 ★</div>
+            <div class="kpi-meta">Na základe všetkých aktívnych vodičov</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Aktívni vodiči</div>
+            <div class="kpi-value" id="dspActiveDrivers">0</div>
+            <div class="kpi-meta">Vodiči aktuálne online</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Jazdy dnes</div>
+            <div class="kpi-value" id="dspRidesToday">0</div>
+            <div class="kpi-meta">Súčet všetkých dokončených jázd</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Sťažnosti</div>
+            <div class="kpi-value" id="dspComplaints">0</div>
+            <div class="kpi-meta">Aktívne sťažnosti na vodičov</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">Vodiči</div>
+            <div class="panel-sub">Rýchly prehľad stavu flotily</div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table" id="dspTable"></table>
+        </div>
+
+        <div class="footer-hint">
+          Klikni na „Detail“ pre zobrazenie profilu vodiča (rating, úroveň, provízia).
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modalName"></div>
+      <button class="modal-close" id="modalClose">&times;</button>
+    </div>
+    <div class="modal-grid">
+      <div>
+        <div class="modal-label">Rating</div>
+        <div class="modal-value" id="modalRating"></div>
+      </div>
+      <div>
+        <div class="modal-label">Úroveň</div>
+        <div class="modal-value" id="modalTier"></div>
+      </div>
+      <div>
+        <div class="modal-label">Provízia</div>
+        <div class="modal-value" id="modalCommission"></div>
+      </div>
+      <div>
+        <div class="modal-label">Jazdy dnes</div>
+        <div class="modal-value" id="modalRides"></div>
+      </div>
+    </div>
+    <div style="font-size:11px; color:#9aa3b5;">
+      Tento detail slúži na rýchlu orientáciu dispečingu pri rozhodovaní komu priradiť ďalšiu jazdu.
+    </div>
+  </div>
+</div>
+
+<script>
+const btnDriver = document.getElementById("btnDriver");
+const btnDispatch = document.getElementById("btnDispatch");
+const modeDriver = document.getElementById("modeDriver");
+const modeDispatch = document.getElementById("modeDispatch");
+
+btnDriver.onclick = () => {
+  modeDriver.style.display = "block";
+  modeDispatch.style.display = "none";
+  btnDriver.classList.add("active");
+  btnDispatch.classList.remove("active");
+};
+btnDispatch.onclick = () => {
+  modeDriver.style.display = "none";
+  modeDispatch.style.display = "block";
+  btnDispatch.classList.add("active");
+  btnDriver.classList.remove("active");
+};
+
+let driver = {
+  rides: 0,
+  stars: 0,
+  complaints: 0,
+  activity: 0
+};
+
+function computeTier(rating) {
+  if (rating < 4.0) return "BLOCK";
+  if (rating < 4.3) return "C";
+  if (rating < 4.8) return "B";
+  return "A";
+}
+function updateDriverUI() {
+  let rating = driver.rides ? driver.stars / driver.rides : 0;
+  let tier = computeTier(rating);
+  let commission = tier === "A" ? "10 %" : tier === "B" ? "12 %" : tier === "C" ? "15 %" : "—";
+
+  const ratingEl = document.getElementById("drvRating");
+  const ratingMeta = document.getElementById("drvRatingMeta");
+  const tierBadge = document.getElementById("drvTierBadge");
+  const commissionEl = document.getElementById("drvCommission");
+  const commissionMeta = document.getElementById("drvCommissionMeta");
+  const activityEl = document.getElementById("drvActivity");
+  const complaintsEl = document.getElementById("drvComplaints");
+  const complaintsMeta = document.getElementById("drvComplaintsMeta");
+  const summarySub = document.getElementById("drvSummarySub");
+
+  ratingEl.textContent = rating.toFixed(2) + " ★";
+  ratingMeta.textContent = "Na základe " + driver.rides + " jázd";
+
+  tierBadge.textContent = tier;
+  tierBadge.className = "badge-tier";
+  if (tier === "A") tierBadge.classList.add("badge-tier-A");
+  else if (tier === "B") tierBadge.classList.add("badge-tier-B");
+  else if (tier === "C") tierBadge.classList.add("badge-tier-C");
+  else tierBadge.classList.add("badge-tier-BLOCK");
+
+  commissionEl.textContent = commission;
+  commissionMeta.textContent = tier === "BLOCK" ? "Vodič je blokovaný, bez provízie" : "Aktívna provízia podľa úrovne " + tier;
+
+  activityEl.textContent = driver.activity + " h";
+
+  complaintsEl.textContent = driver.complaints;
+  if (driver.complaints === 0) {
+    complaintsMeta.textContent = "Bez záznamu, čistý profil";
+  } else if (driver.complaints === 1) {
+    complaintsMeta.textContent = "Jedna sťažnosť – odporúčané sledovanie";
+  } else {
+    complaintsMeta.textContent = driver.complaints + " sťažnosti – urgentné preverenie";
+  }
+
+  if (!driver.rides) {
+    summarySub.textContent = "Zatiaľ žiadne jazdy";
+  } else {
+    summarySub.textContent = "Simulované dáta z " + driver.rides + " jázd";
+  }
+}
+
+function addDriverLog(text, isGood) {
+  const log = document.getElementById("drvLog");
+  const item = document.createElement("div");
+  item.className = "log-item";
+
+  const time = new Date().toLocaleTimeString("sk-SK", {
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit"
+  });
+
+  const timeDiv = document.createElement("div");
+  timeDiv.className = "log-time";
+  timeDiv.textContent = time;
+
+  const msgDiv = document.createElement("div");
+  msgDiv.className = "log-msg " + (isGood ? "log-good" : "log-bad");
+  msgDiv.textContent = text;
+
+  item.appendChild(timeDiv);
+  item.appendChild(msgDiv);
+  log.prepend(item);
+}
+
+document.getElementById("simSave").onclick = () => {
+  applySimulatedRide(false);
+};
+document.getElementById("simRandom").onclick = () => {
+  applySimulatedRide(true);
+};
+
+function applySimulatedRide(randomize) {
+  let starsEl = document.getElementById("simStars");
+  let typeEl = document.getElementById("simType");
+  let safetyEl = document.getElementById("simSafety");
+
+  if (randomize) {
+    const starOptions = [5,4,3];
+    starsEl.value = starOptions[Math.floor(Math.random()*starOptions.length)].toString();
+    typeEl.value = Math.random() < 0.5 ? "short" : "long";
+    safetyEl.value = Math.random() < 0.9 ? "ok" : "warn";
+  }
+
+  let stars = Number(starsEl.value);
+  let type = typeEl.value;
+  let safety = safetyEl.value;
+
+  driver.rides++;
+  driver.stars += stars;
+  driver.activity++;
+
+  if (safety === "warn") {
+    driver.complaints++;
+  }
+
+  updateDriverUI();
+
+  const text = "Jazda " + stars + "★, " + (type === "short" ? "krátka" : "dlhá") +
+               (safety === "warn" ? " – sťažnosť" : " – bez sťažnosti");
+  addDriverLog(text, stars >= 4 && safety === "ok");
+}
+
+let fleet = [
+  {name:"Ján Goral", rating:4.72, tier:"A", commission:"10 %", online:true, rides:18, complaints:0},
+  {name:"Mária Tatry", rating:4.90, tier:"A", commission:"10 %", online:true, rides:10, complaints:0},
+  {name:"Peter Dolina", rating:4.14, tier:"C", commission:"15 %", online:false, rides:7, complaints:2}
+];
+
+function updateDispatchUI() {
+  let avgRating = fleet.reduce((acc,d)=>acc+d.rating,0)/fleet.length;
+  let activeDrivers = fleet.filter(d=>d.online).length;
+  let ridesToday = fleet.reduce((acc,d)=>acc+d.rides,0);
+  let complaints = fleet.reduce((acc,d)=>acc+d.complaints,0);
+
+  document.getElementById("dspAvgRating").textContent = avgRating.toFixed(2) + " ★";
+  document.getElementById("dspActiveDrivers").textContent = activeDrivers;
+  document.getElementById("dspRidesToday").textContent = ridesToday;
+  document.getElementById("dspComplaints").textContent = complaints;
+
+  const table = document.getElementById("dspTable");
+  table.innerHTML = "";
+  const header = document.createElement("tr");
+  header.innerHTML = "<th>Vodič</th><th>Rating</th><th>Úroveň</th><th>Online</th><th>Jazdy</th><th>Sťažnosti</th><th></th>";
+  table.appendChild(header);
+
+  fleet.forEach(d => {
+    const row = document.createElement("tr");
+    const statusDot = "<span class='status-dot " + (d.online ? "status-online" : "status-offline") + "'></span>";
+    row.innerHTML =
+      "<td>" + d.name + "</td>" +
+      "<td>" + d.rating.toFixed(2) + " ★</td>" +
+      "<td>" + d.tier + "</td>" +
+      "<td>" + statusDot + (d.online ? "Online" : "Offline") + "</td>" +
+      "<td>" + d.rides + "</td>" +
+      "<td>" + (d.complaints || "—") + "</td>" +
+      "<td><button class='btn btn-ghost' style#='font-size:11px;padding:4px 10px;' onclick=\"openModal('" +
+      d.name.replace(/'/g,"\\'") + "'," + d.rating + ",'" + d.tier + "','" + d.commission + "'," + d.rides + ")\">Detail</button></td>";
+    table.appendChild(row);
+  });
+}
+
+const modalBg = document.getElementById("modalBg");
+const modalClose = document.getElementById("modalClose");
+
+function openModal(name,rating,tier,commission,rides) {
+  document.getElementById("modalName").textContent = name;
+  document.getElementById("modalRating").textContent = rating.toFixed(2) + " ★";
+  document.getElementById("modalTier").textContent = tier;
+  document.getElementById("modalCommission").textContent = commission;
+  document.getElementById("modalRides").textContent = rides;
+  modalBg.style.display = "flex";
+}
+function closeModal() {
+  modalBg.style.display = "none";
+}
+modalClose.onclick = closeModal;
+modalBg.onclick = (e) => {
+  if (e.target === modalBg) closeModal();
+};
+
+updateDriverUI();
+updateDispatchUI();
+</script>
+
+</body>
+</html>
